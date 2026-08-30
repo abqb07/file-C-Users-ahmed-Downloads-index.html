@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Examination System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #dcdcdc;
+        }
+
+        header {
+            background: #003366;
+            color: white;
+            padding: 15px;
+            border-bottom: 4px solid #ffcc00;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 900px;
+            max-width: 95%;
+            margin: 30px auto;
+            background: white;
+            border: 1px solid #777;
+            box-shadow: 2px 2px 5px #888;
+        }
+
+        /* LOGIN */
+
+        #login {
+            padding: 40px;
+            text-align: center;
+        }
+
+        #login h2 {
+            color: #003366;
+        }
+
+        #studentID {
+            width: 250px;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #777;
+        }
+
+        button {
+            background: #003366;
+            color: white;
+            border: 2px outset #888;
+            padding: 9px 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #005599;
+        }
+
+        /* EXAM */
+
+        #exam {
+            display: none;
+        }
+
+        .exam-info {
+            background: #eeeeee;
+            border-bottom: 1px solid #999;
+            padding: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .timer {
+            background: #990000;
+            color: white;
+            padding: 8px 15px;
+            font-weight: bold;
+        }
+
+        .question-area {
+            padding: 25px;
+            min-height: 300px;
+        }
+
+        .question-number {
+            color: #003366;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            background: #f4f4f4;
+            border: 1px solid #aaa;
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #e1e1e1;
+        }
+
+        .buttons {
+            padding: 15px;
+            background: #eeeeee;
+            border-top: 1px solid #999;
+            text-align: center;
+        }
+
+        .submit {
+            background: #990000;
+        }
+
+        .navigation {
+            padding: 10px;
+            border-top: 1px solid #aaa;
+        }
+
+        .question-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .question-buttons button {
+            width: 35px;
+            padding: 6px;
+            margin: 0;
+            background: #777;
+        }
+
+        .question-buttons button.answered {
+            background: #006600;
+        }
+
+        .question-buttons button.current {
+            background: #003366;
+            border: 2px solid #ffcc00;
+        }
+
+        /* SUBMITTED */
+
+        #submitted {
+            display: none;
+            text-align: center;
+            padding: 60px 30px;
+        }
+
+        #submitted h2 {
+            color: #006600;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ONLINE EXAMINATION SYSTEM</h1>
+    <p>Computer Based Examination Portal</p>
+</header>
+
+<div class="container">
+
+    <!-- STUDENT LOGIN -->
+
+    <div id="login">
+
+        <h2>STUDENT EXAMINATION LOGIN</h2>
+
+        <p>Please enter your Student ID.</p>
+
+        <input
+            type="text"
+            id="studentID"
+            placeholder="Student ID"
+        >
+
+        <br><br>
+
+        <button onclick="startExam()">
+            START EXAM
+        </button>
+
+    </div>
+
+
+    <!-- EXAM -->
+
+    <div id="exam">
+
+        <div class="exam-info">
+
+            <div>
+                <strong>Student ID:</strong>
+                <span id="displayID"></span>
+                <br>
+
+                <strong>Subject:</strong>
+                Mathematics
+                <br>
+
+                <strong>Exam:</strong>
+                Final Examination
+            </div>
+
+            <div class="timer">
+                TIME LEFT:
+                <span id="timer">10:00</span>
+            </div>
+
+        </div>
+
+
+        <div class="question-area">
+
+            <div class="question-number">
+
+                Question
+                <span id="questionNumber">1</span>
+
+                of
+
+                <span id="totalQuestions"></span>
+
+            </div>
+
+            <div
+                class="question"
+                id="questionText">
+            </div>
+
+            <div id="options"></div>
+
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+                id="previousButton"
+                onclick="previousQuestion()">
+
+                &lt;&lt; Previous
+
+            </button>
+
+            <button onclick="nextQuestion()">
+
+                Next &gt;&gt;
+
+            </button>
+
+            <button
+                class="submit"
+                onclick="submitExam()">
+
+                SUBMIT EXAM
+
+            </button>
+
+        </div>
+
+
+        <div class="navigation">
+
+            <strong>Question Navigation</strong>
+
+            <div
+                class="question-buttons"
+                id="questionButtons">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUBMITTED PAGE -->
+
+    <div id="submitted">
+
+        <h2>EXAM SUBMITTED SUCCESSFULLY</h2>
+
+        <hr>
+
+        <p>
+            Your examination has been submitted successfully.
+        </p>
+
+        <p>
+            Your responses have been recorded.
+        </p>
+
+        <p>
+            <strong>Student ID:</strong>
+            <span id="submittedID"></span>
+        </p>
+
+        <p>
+            You may now close this page.
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+        Online Examination System © 2026
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   QUESTIONS
+========================================= */
+
+const questions = [
+
+    {
+        question: "What is the derivative of x²?",
+        options: [
+            "x",
+            "2x",
+            "x²",
+            "2"
+        ],
+        answer: 1
+    },
+
+    {
+        question: "What is sin(90°)?",
+        options: [
+            "0",
+            "1",
+            "-1",
+            "1/2"
+        ],
+        answer: 1
+    },
+
+    {
+        question: "What is 12 × 8?",
+        options: [
+            "86",
+            "94",
+            "96",
+            "108"
+        ],
+        answer: 2
+    },
+
+    {
+        question: "If f(x) = x + 5, what is f(3)?",
+        options: [
+            "5",
+            "8",
+            "10",
+            "15"
+        ],
+        answer: 1
+    },
+
+    {
+        question: "What is √144?",
+        options: [
+            "10",
+            "11",
+            "12",
+            "14"
+        ],
+        answer: 2
+    }
+
+];
+
+
+/* =========================================
+   VARIABLES
+========================================= */
+
+let currentQuestion = 0;
+
+let userAnswers =
+    new Array(questions.length).fill(null);
+
+let studentID = "";
+
+let timeLeft = 10 * 60;
+
+let examSubmitted = false;
+
+
+/* =========================================
+   START EXAM
+========================================= */
+
+function startExam() {
+
+    studentID =
+        document.getElementById("studentID")
+        .value.trim();
+
+    if (studentID === "") {
+
+        alert("Please enter your Student ID.");
+
+        return;
+
+    }
+
+    document.getElementById("displayID")
+        .textContent = studentID;
+
+    document.getElementById("totalQuestions")
+        .textContent = questions.length;
+
+    document.getElementById("login")
+        .style.display = "none";
+
+    document.getElementById("exam")
+        .style.display = "block";
+
+    loadQuestion();
+
+    createQuestionButtons();
+
+    startTimer();
+
+}
+
+
+/* =========================================
+   LOAD QUESTION
+========================================= */
+
+function loadQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber")
+        .textContent = currentQuestion + 1;
+
+    document.getElementById("questionText")
+        .textContent = q.question;
+
+    const options =
+        document.getElementById("options");
+
+    options.innerHTML = "";
+
+
+    q.options.forEach((option, index) => {
+
+        const label =
+            document.createElement("label");
+
+        label.className = "option";
+
+        label.innerHTML = `
+
+            <input
+                type="radio"
+                name="answer"
+                value="${index}"
+                ${userAnswers[currentQuestion] === index
+                    ? "checked"
+                    : ""}
+            >
+
+            ${String.fromCharCode(65 + index)}.
+            ${option}
+
+        `;
+
+
+        label.querySelector("input")
+            .addEventListener("change", function() {
+
+                userAnswers[currentQuestion] =
+                    Number(this.value);
+
+                updateQuestionButtons();
+
+            });
+
+
+        options.appendChild(label);
+
+    });
+
+
+    document.getElementById("previousButton")
+        .disabled = currentQuestion === 0;
+
+    updateQuestionButtons();
+
+}
+
+
+/* =========================================
+   NEXT
+========================================= */
+
+function nextQuestion() {
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+
+        loadQuestion();
+
+    }
+
+}
+
+
+/* =========================================
+   PREVIOUS
+========================================= */
+
+function previousQuestion() {
+
+    if (currentQuestion > 0) {
+
+        currentQuestion--;
+
+        loadQuestion();
+
+    }
+
+}
+
+
+/* =========================================
+   QUESTION NAVIGATION
+========================================= */
+
+function createQuestionButtons() {
+
+    const container =
+        document.getElementById("questionButtons");
+
+    container.innerHTML = "";
+
+    questions.forEach((question, index) => {
+
+        const button =
+            document.createElement("button");
+
+        button.textContent = index + 1;
+
+        button.onclick = function() {
+
+            currentQuestion = index;
+
+            loadQuestion();
+
+        };
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+function updateQuestionButtons() {
+
+    const buttons =
+        document.querySelectorAll(
+            ".question-buttons button"
+        );
+
+
+    buttons.forEach((button, index) => {
+
+        button.classList.remove("answered");
+
+        button.classList.remove("current");
+
+
+        if (userAnswers[index] !== null) {
+
+            button.classList.add("answered");
+
+        }
+
+
+        if (index === currentQuestion) {
+
+            button.classList.add("current");
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   TIMER
+========================================= */
+
+function startTimer() {
+
+    const interval =
+        setInterval(function() {
+
+            if (examSubmitted) {
+
+                clearInterval(interval);
+
+                return;
+
+            }
+
+
+            timeLeft--;
+
+            updateTimer();
+
+
+            if (timeLeft <= 0) {
+
+                clearInterval(interval);
+
+                alert(
+                    "Time is over. Your exam will be submitted."
+                );
+
+                submitExam();
+
+            }
+
+        }, 1000);
+
+}
+
+
+function updateTimer() {
+
+    const minutes =
+        Math.floor(timeLeft / 60);
+
+    const seconds =
+        timeLeft % 60;
+
+
+    document.getElementById("timer")
+        .textContent =
+
+        String(minutes).padStart(2, "0")
+        + ":"
+        + String(seconds).padStart(2, "0");
+
+}
+
+
+/* =========================================
+   SUBMIT
+========================================= */
+
+function submitExam() {
+
+    if (examSubmitted) return;
+
+
+    const unanswered =
+        userAnswers.filter(
+            answer => answer === null
+        ).length;
+
+
+    if (unanswered > 0) {
+
+        const confirmSubmit =
+            confirm(
+
+                "You have "
+                + unanswered
+                + " unanswered question(s).\n\n"
+                + "Are you sure you want to submit?"
+
+            );
+
+
+        if (!confirmSubmit) {
+
+            return;
+
+        }
+
+    }
+
+
+    examSubmitted = true;
+
+
+    /* Calculate score internally */
+
+    let correct = 0;
+
+
+    questions.forEach(
+        (question, index) => {
+
+            if (
+                userAnswers[index]
+                === question.answer
+            ) {
+
+                correct++;
+
+            }
+
+        }
+    );
+
+
+    const percentage =
+        Math.round(
+            (correct / questions.length) * 100
+        );
+
+
+    /*
+        IMPORTANT:
+
+        The score is calculated here,
+        but NOT shown to the student.
+
+        Later we can send:
+
+        studentID
+        userAnswers
+        correct
+        percentage
+
+        to your instructor/database.
+    */
+
+
+    const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbwEkywQWbfIv7xDa8VX8vhQoZtZckyi4mmRX9SKzwJSk2ivFoBr2q_zUcJ0RHkF6JXSAw/exec";
+
+
+fetch(SCRIPT_URL, {
+
+    method: "POST",
+
+    mode: "no-cors",
+
+    headers: {
+        "Content-Type": "text/plain"
+    },
+
+    body: JSON.stringify({
+
+        studentID: studentID,
+
+        score: percentage,
+
+        correct: correct,
+
+        wrong: questions.length - correct - unanswered,
+
+        unanswered: unanswered
+
+    })
+
+});
+
+
+    /* Show submission confirmation */
+
+    document.getElementById("exam")
+        .style.display = "none";
+
+    document.getElementById("submitted")
+        .style.display = "block";
+
+    document.getElementById("submittedID")
+        .textContent = studentID;
+
+}
+
+</script>
+
+</body>
+</html>
